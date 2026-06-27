@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lenti — Crypto &amp; Web3 Builder</title>
+<meta name="description" content="Lenti — builder & maker. Creator of MinerWatch, a local-first dashboard and hardware ecosystem for home Bitcoin miners." />
+<meta name="author" content="Lenti" />
+<meta name="theme-color" content="#0a0f0e" />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Lenti — Crypto & Web3 Builder" />
+<meta property="og:description" content="Creator of MinerWatch — local-first tools and hardware for home Bitcoin miners." />
+<meta property="og:image" content="https://imlenti.github.io/profile.jpg" />
+<meta property="og:url" content="https://imlenti.github.io" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lenti — Crypto & Web3 Builder" />
+<meta name="twitter:description" content="Creator of MinerWatch — local-first tools and hardware for home Bitcoin miners." />
+<meta name="twitter:image" content="https://imlenti.github.io/profile.jpg" />
+
+<!-- Favicon uses your profile picture -->
+<link rel="icon" type="image/jpeg" href="profile.jpg" />
+<link rel="apple-touch-icon" href="profile.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#0a0f0e;
+  --bg-soft:#0e1513;
+  --card:#111a17;
+  --card-hover:#15211d;
+  --text:#f2f5f4;
+  --text-soft:#9aa6a1;
+  --text-mute:#6b7771;
+  --amber:#ff9d2e;
+  --gold:#ffc46b;
+  --deep:#b35e00;
+  --border:rgba(255,157,46,.16);
+  --border-soft:rgba(255,255,255,.07);
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(255,157,46,.16), transparent 60%),
+    radial-gradient(700px 500px at 85% 15%, rgba(255,196,107,.07), transparent 55%),
+    radial-gradient(600px 600px at 10% 80%, rgba(29,158,117,.06), transparent 60%),
+    var(--bg);
+}
+#sparks{position:fixed;inset:0;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;font-weight:700}
+section{padding:96px 24px;position:relative}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.amber{color:var(--amber)}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);
+  background:rgba(10,15,14,.6);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.5px}
+.brand .mark{
+  width:30px;height:30px;border-radius:8px;
+  display:grid;place-items:center;font-size:16px;color:#241200;
+  background:radial-gradient(circle at 50% 35%, var(--gold), var(--deep));
+  box-shadow:0 0 16px rgba(255,157,46,.5);
+}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:var(--text-soft);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-social{display:flex;gap:12px}
+.nav-social a{
+  width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+  border:1px solid var(--border-soft);color:var(--text-soft);transition:all .2s;font-size:17px;
+}
+.nav-social a:hover{color:var(--amber);border-color:var(--border);box-shadow:0 0 14px rgba(255,157,46,.25)}
+.burger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{padding-top:88px;padding-bottom:96px;text-align:center}
+.avatar-wrap{position:relative;width:168px;height:168px;margin:0 auto 30px}
+.avatar-wrap::before{
+  content:"";position:absolute;inset:-7px;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--amber), var(--gold), var(--deep), var(--amber));
+  filter:blur(2px);animation:spin 7s linear infinite;
+}
+.avatar{
+  position:absolute;inset:0;width:100%;height:100%;border-radius:50%;
+  object-fit:cover;border:4px solid var(--bg);
+  box-shadow:0 0 40px rgba(255,157,46,.45);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);font-weight:600;margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(48px,9vw,86px);letter-spacing:-1px;margin-bottom:18px;
+  background:linear-gradient(180deg,#fff 30%, #ffd9a3 120%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(255,157,46,.25);
+}
+.hero .tagline{
+  font-size:clamp(17px,2.4vw,21px);color:var(--text-soft);
+  max-width:620px;margin:0 auto 36px;
+}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;font-weight:600;padding:13px 24px;border-radius:11px;
+  transition:transform .18s, box-shadow .2s, background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(180deg,var(--gold),var(--amber));color:#241200;box-shadow:0 8px 28px rgba(255,157,46,.4)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(255,157,46,.55)}
+.btn-ghost{border:1px solid var(--border);color:var(--gold);background:rgba(255,157,46,.04)}
+.btn-ghost:hover{background:rgba(255,157,46,.1);box-shadow:0 0 22px rgba(255,157,46,.2)}
+.scroll-cue{margin-top:64px;color:var(--text-mute);font-size:13px;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue .arrow{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---------- section heading ---------- */
+.sec-head{margin-bottom:48px}
+.sec-tag{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);font-weight:600}
+.sec-head h2{font-size:clamp(30px,5vw,44px);margin-top:10px}
+.sec-head p{color:var(--text-soft);margin-top:12px;max-width:620px}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.about-text p{color:var(--text-soft);margin-bottom:18px;font-size:17px}
+.about-text p strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  font-size:13px;font-weight:500;padding:8px 14px;border-radius:30px;
+  border:1px solid var(--border);color:var(--gold);background:rgba(255,157,46,.05);
+}
+.about-card{
+  background:var(--card);border:1px solid var(--border-soft);border-radius:16px;padding:28px;
+}
+.about-card h3{font-size:18px;margin-bottom:16px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border-soft)}
+.stat:last-child{border-bottom:none}
+.stat .k{color:var(--text-soft);font-size:14px}
+.stat .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--gold)}
+
+/* ---------- projects ---------- */
+.projects{background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.proj{
+  display:block;text-decoration:none;color:inherit;cursor:pointer;
+  background:var(--card);border:1px solid var(--border-soft);border-radius:16px;padding:26px;
+  transition:transform .2s, border-color .2s, box-shadow .25s;position:relative;overflow:hidden;
+}
+.proj:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.proj::after{content:"";position:absolute;inset:0;border-radius:16px;opacity:0;transition:opacity .25s;box-shadow:inset 0 0 60px rgba(255,157,46,.12)}
+.proj:hover{transform:translateY(-5px);border-color:var(--border)}
+.proj:hover::after{opacity:1}
+.proj .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:18px;
+  background:rgba(255,157,46,.1);color:var(--amber);border:1px solid var(--border);
+}
+.proj h3{font-size:20px;margin-bottom:10px}
+.proj p{color:var(--text-soft);font-size:15px;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tag{font-size:12px;color:var(--text-mute);border:1px solid var(--border-soft);padding:4px 10px;border-radius:20px}
+.proj-links{display:flex;gap:16px}
+.proj-cta{font-size:14px;font-weight:500;color:var(--gold);display:inline-flex;align-items:center;gap:6px}
+.proj:hover .proj-cta{color:var(--amber)}
+
+/* ---------- contact ---------- */
+.contact{text-align:center}
+.contact h2{font-size:clamp(32px,6vw,52px);margin-bottom:18px}
+.contact p{color:var(--text-soft);max-width:520px;margin:0 auto 36px;font-size:18px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border-soft);padding:32px 24px;text-align:center;color:var(--text-mute);font-size:14px}
+footer .heart{color:var(--amber)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:760px){
+  section{padding:72px 22px}
+  .nav-links{
+    position:fixed;top:63px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(10,15,14,.97);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border-soft);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav-links.open{max-height:340px}
+  .nav-links a{padding:16px 24px;width:100%;border-bottom:1px solid var(--border-soft)}
+  .nav-social{padding:14px 24px}
+  .burger{display:block}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sparks"></canvas>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand"><span class="mark">₿</span> Lenti</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <div class="nav-social">
+        <a href="https://github.com/imlenti" target="_blank" rel="noopener" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg></a>
+        <a href="https://x.com/imlenti" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg></a>
+      </div>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  </nav>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap">
+    <div class="avatar-wrap">
+      <img class="avatar" src="profile.jpg" alt="Lenti" />
+    </div>
+    <p class="eyebrow">Builder &amp; Maker</p>
+    <h1>Lenti</h1>
+    <!-- EDIT: your one-line tagline -->
+    <p class="tagline">I build <strong style="color:var(--gold);font-weight:600">MinerWatch</strong> — local-first, privacy-first tools and hardware for home Bitcoin miners.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/imlenti" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://x.com/imlenti" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+        Follow on X
+      </a>
+    </div>
+    <a href="#about" class="scroll-cue"><span>Scroll</span><span class="arrow">&#8595;</span></a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">About</span>
+      <h2>Who is Lenti</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <!-- EDIT: tell your story here -->
+        <p>I'm <strong>Lenti</strong>, a builder and maker in the Bitcoin space. I build <strong>MinerWatch</strong>, a local-first, privacy-first dashboard for home Bitcoin miners — and I'm growing it into a full hardware ecosystem.</p>
+        <p>I care about self-sovereign, no-cloud tooling: software that runs on your own machine and hardware you actually own. Some of it is open source, some of it I'm turning into real products.</p>
+        <div class="chips">
+          <!-- EDIT: your skills / interests -->
+          <span class="chip">Bitcoin</span>
+          <span class="chip">Mining</span>
+          <span class="chip">Self-hosted</span>
+          <span class="chip">Python</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">Hardware</span>
+        </div>
+      </div>
+      <div class="about-card reveal">
+        <h3>At a glance</h3>
+        <!-- EDIT: your own facts -->
+        <div class="stat"><span class="k">Focus</span><span class="v">Bitcoin mining</span></div>
+        <div class="stat"><span class="k">Role</span><span class="v">Builder &amp; maker</span></div>
+        <div class="stat"><span class="k">Flagship</span><span class="v">MinerWatch</span></div>
+        <div class="stat"><span class="k">Stack</span><span class="v">Python · FastAPI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Projects</span>
+      <h2>Things I've built</h2>
+      <p>What I'm building around Bitcoin mining — open-source software and a commercial hardware ecosystem.</p>
+    </div>
+    <div class="grid">
+      <!-- EDIT each project: title, description, tags, links -->
+      <a class="proj reveal" href="https://github.com/imlenti/MinerWatch" target="_blank" rel="noopener">
+        <div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>MinerWatch</h3>
+        <p>Local-first, privacy-first dashboard to monitor and control home Bitcoin miners — Bitaxe, NerdQAxe, Avalon Nano, Braiins. No cloud, no telemetry.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Bitcoin</span><span class="tag">AGPL-3.0</span></div>
+        <div class="proj-links">
+          <span class="proj-cta">View on GitHub &#8599;</span>
+        </div>
+      </a>
+      <a class="proj reveal" href="https://github.com/imlenti/minerwatch-app-store" target="_blank" rel="noopener">
+        <div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12l8.73-5.04"/><path d="M12 22.08V12"/></svg></div>
+        <h3>MinerWatch · Umbrel App Store</h3>
+        <p>One-click install of MinerWatch on your Umbrel home server through a community app store. Self-host your mining dashboard in seconds.</p>
+        <div class="tags"><span class="tag">Umbrel</span><span class="tag">Self-hosted</span></div>
+        <div class="proj-links">
+          <span class="proj-cta">View on GitHub &#8599;</span>
+        </div>
+      </a>
+      <a class="proj reveal" href="https://github.com/imlenti/MinerWatch-Ecosystem" target="_blank" rel="noopener">
+        <div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="6" height="6"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+        <h3>MinerWatch Ecosystem</h3>
+        <p>The hardware side of MinerWatch — Halo, Monolith, Sensor and more. A look at how the ecosystem works; the hardware is a commercial product.</p>
+        <div class="tags"><span class="tag">Hardware</span><span class="tag">Commercial</span></div>
+        <div class="proj-links">
+          <span class="proj-cta">View on GitHub &#8599;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <span class="sec-tag">Contact</span>
+    <h2>Let's build something</h2>
+    <p>Got an idea, a project, or just want to talk crypto? Find me here.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/imlenti" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        @imlenti
+      </a>
+      <a class="btn btn-ghost" href="https://x.com/imlenti" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+        @imlenti
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> Lenti — built with <span class="heart">&#9650;</span> and a bit of glow.</p>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* mobile menu */
+var burger = document.getElementById('burger');
+var navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+navLinks.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+});
+
+/* reveal on scroll */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* spark particles */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('sparks'), ctx = c.getContext('2d'), parts = [], W, H;
+  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  var N = Math.min(70, Math.floor(innerWidth/22));
+  for (var i=0;i<N;i++){
+    parts.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4,
+      vy:-(Math.random()*0.35+0.08), vx:(Math.random()-0.5)*0.25,
+      a:Math.random()*0.5+0.15, tw:Math.random()*0.02+0.005});
+  }
+  var t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H); t+=0.01;
+    for (var i=0;i<parts.length;i++){
+      var p=parts[i]; p.y+=p.vy; p.x+=p.vx;
+      if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+      if(p.x<-5)p.x=W+5; if(p.x>W+5)p.x=-5;
+      var al=p.a*(0.6+0.4*Math.sin(t/p.tw*0.04+i));
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle='rgba(255,'+(150+Math.floor(60*Math.random()))+',60,'+al.toFixed(3)+')';
+      ctx.shadowBlur=8; ctx.shadowColor='rgba(255,157,46,0.7)';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
