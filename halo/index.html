@@ -170,8 +170,9 @@ footer a:hover{color:var(--gold)}
     <p class="lede">A dedicated display for your home Bitcoin miners. A glanceable pulse-gauge that beats on every share — the block, your best share, and how close you are, all in real time.</p>
 
     <div class="wait">
-      <!-- EDIT data-endpoint: paste your Formspree URL (https://formspree.io/f/XXXX). EDIT data-email: your contact email for the no-setup fallback. -->
-      <form id="waitForm" data-endpoint="https://formspree.io/f/REPLACE_ME" data-email="you@example.com">
+      <!-- EDIT data-endpoint: paste your Formspree (or Web3Forms) endpoint, e.g. https://formspree.io/f/XXXX. Signups arrive in your inbox; your email never appears on this page. -->
+      <form id="waitForm" data-endpoint="https://formspree.io/f/xlgyngow">
+        <input type="hidden" name="_subject" value="minerwatch halo waiting list" />
         <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
         <button class="btn btn-primary" type="submit">Notify me</button>
       </form>
@@ -273,7 +274,8 @@ footer a:hover{color:var(--gold)}
     <h2>Be first to get Halo</h2>
     <p>Drop your email and I'll let you know the moment it's ready — no spam, just the launch.</p>
     <div class="wait">
-      <form id="waitForm2" data-endpoint="https://formspree.io/f/REPLACE_ME" data-email="you@example.com">
+      <form id="waitForm2" data-endpoint="https://formspree.io/f/xlgyngow">
+        <input type="hidden" name="_subject" value="minerwatch halo waiting list" />
         <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
         <button class="btn btn-primary" type="submit">Notify me</button>
       </form>
@@ -301,14 +303,13 @@ function wireForm(formId, msgId){
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var endpoint = form.getAttribute('data-endpoint') || '';
-    var contact = form.getAttribute('data-email') || '';
     var email = (form.email.value || '').trim();
     if(!email) return;
     if(endpoint.indexOf('REPLACE_ME') !== -1){
-      window.location.href = 'mailto:' + contact + '?subject=' + encodeURIComponent('Halo waitlist') + '&body=' + encodeURIComponent('Please add me to the Halo waitlist: ' + email);
-      msg.textContent = 'Opening your email app…';
+      msg.textContent = 'Email signups go live soon — check back shortly.';
       return;
     }
+    msg.textContent = 'Joining…';
     fetch(endpoint, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)})
       .then(function(r){ if(r.ok){ form.reset(); msg.textContent = "You're on the list — I'll be in touch."; } else { msg.textContent = 'Something went wrong. Please try again.'; } })
       .catch(function(){ msg.textContent = 'Network error. Please try again.'; });
